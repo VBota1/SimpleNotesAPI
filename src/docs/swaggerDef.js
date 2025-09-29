@@ -16,6 +16,16 @@ const swaggerDefinition = {
       description: 'Development server',
     },
   ],
+  tags: [
+    {
+      name: 'Notes',
+      description: 'Notes management endpoints'
+    },
+    {
+      name: 'Health',
+      description: 'Health check endpoints'
+    }
+  ],
   components: {
     schemas: {
       Note: {

@@ -12,6 +12,7 @@ const {
 } = process.env;
 
 const isTest = process.env.NODE_ENV === 'test';
+const isUnitTest = process.env.JEST_WORKER_ID !== undefined;
 
 const dbConfig = {
   host: isTest ? TEST_DB_HOST : DB_HOST,
@@ -26,14 +27,17 @@ const dbConfig = {
 
 const pool = mysql.createPool(dbConfig);
 
-pool.getConnection()
-  .then(connection => {
-    console.log(`Successfully connected to ${isTest ? 'test' : 'development'} database.`);
-    connection.release();
-  })
-  .catch(err => {
-    console.error(`Error connecting to ${isTest ? 'test' : 'development'} database:`, err.stack);
-    process.exit(1);
-  });
+// Only establish real connection if not running unit tests
+if (!isUnitTest) {
+  pool.getConnection()
+    .then(connection => {
+      console.log(`Successfully connected to ${isTest ? 'test' : 'development'} database.`);
+      connection.release();
+    })
+    .catch(err => {
+      console.error(`Error connecting to ${isTest ? 'test' : 'development'} database:`, err.stack);
+      process.exit(1);
+    });
+}
 
 export default pool;

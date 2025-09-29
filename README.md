@@ -87,6 +87,31 @@ This is a simple REST API for a note-taking application built with Express.js, T
 Once the server is running, you can access the interactive Swagger UI documentation at:
 [http://localhost:3001/api-docs](http://localhost:3001/api-docs)
 
+### Health Endpoint
+
+The API includes a health check endpoint that provides information about the service status and database connectivity:
+
+**GET** `/api/health`
+
+Response example:
+```json
+{
+  "status": "healthy",
+  "timestamp": "2023-09-29T10:30:00.000Z",
+  "uptime": 3600,
+  "service": "Notes API", 
+  "version": "1.0.0",
+  "database": {
+    "status": "healthy",
+    "responseTime": 25
+  }
+}
+```
+
+The endpoint returns:
+- **200 OK** when the service and database are healthy
+- **503 Service Unavailable** when the database connection fails
+
 ## Running Tests
 
 To run all tests (unit and API):
